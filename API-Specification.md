@@ -1,3 +1,4 @@
+```
 swagger: "2.0"
 info:
   description: "This is the initial API for looking at Complaint Search Data"
@@ -310,3 +311,4 @@ definitions:
       complaint_id:
         type: "integer"
         format: "int32"
+```
