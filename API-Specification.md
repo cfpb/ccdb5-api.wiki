@@ -1,4 +1,3 @@
-```
 swagger: "2.0"
 info:
   description: "This is the initial API for looking at Complaint Search Data"
@@ -10,8 +9,8 @@ info:
   license:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
-host: "complaint-api.consumerfinance.gov"
-basePath: "/v1"
+host: "localhost:8000"
+basePath: "/"
 tags:
 - name: "search"
   description: "Search through everything in consumer complaints"
@@ -29,9 +28,9 @@ tags:
     description: "Find out more information about the consumer complaints"
     url: "https://www.consumerfinance.gov/data-research/consumer-complaint/"
 schemes:
-- "https"
+- "http"
 paths:
-  /search:
+  /:
     get:
       tags:
       - "search"
@@ -44,7 +43,7 @@ paths:
       - "application/vnd.ms-excel"
       - "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
       parameters:
-      - name: "format"
+      - name: "fmt"
         in: "query"
         description: "Format to be returned"
         required: false
@@ -77,7 +76,7 @@ paths:
         maximum: 100000
         minimum: 1
         format: "int64"
-      - name: "from"
+      - name: "frm"
         in: "query"
         description: "Return results starting from a specific index"
         required: false
@@ -91,11 +90,11 @@ paths:
         required: false
         type: "string"
         enum:
-        - "-relevance"
-        - "+relevance"
-        - "-created_date"
-        - "+created_date"
-        default: "-relevance"
+        - "relevance_desc"
+        - "relevance_asc"
+        - "created_date_desc"
+        - "created_date_asc"
+        default: "relevance_desc"
       - name: "search_term"
         in: "query"
         description: "Return results containing specific term"
@@ -123,7 +122,7 @@ paths:
         collectionFormat: "multi"
       - name: "product"
         in: "query"
-        description: "Filter the results to only return these types of product and subproduct, i.e. product-only: Mortgage, subproduct needs to include product, separated by '/': Mortgage/FHA mortgage"
+        description: "Filter the results to only return these types of product and subproduct, i.e. product-only: Mortgage, subproduct needs to include product, separated by '•', U+2022: Mortgage•FHA mortgage"
         required: false
         type: "array"
         items: 
@@ -131,7 +130,7 @@ paths:
         collectionFormat: "multi"
       - name: "issue"
         in: "query"
-        description: "Filter the results to only return these types of issue and subissue, i.e. product-only: Getting a Loan, subproduct needs to include product, separated by '/': Getting a Loan/Can't qualify for a loan"
+        description: "Filter the results to only return these types of issue and subissue, i.e. product-only: Getting a Loan, subproduct needs to include product, separated by '•', U+2022: Getting a Loan•Can't qualify for a loan"
         required: false
         type: "array"
         items: 
@@ -156,6 +155,47 @@ paths:
       - name: "company_response"
         in: "query"
         description: "Filter the results to only return these types of response by the company"
+        required: false
+        type: "array"
+        items: 
+          type: "string"
+        collectionFormat: "multi"
+      - name: "company_public_response"
+        in: "query"
+        description: "Filter the results to only return these types of public response by the company"
+        required: false
+        type: "array"
+        items: 
+          type: "string"
+        collectionFormat: "multi"        
+      - name: "consumer_consent_provided"
+        in: "query"
+        description: "Filter the results to only return these types of consent consumer provided"
+        required: false
+        type: "array"
+        items: 
+          type: "string"
+        collectionFormat: "multi"        
+      - name: "submitted_via"
+        in: "query"
+        description: "Filter the results to only return these types of way consumers submitted their complaints"
+        required: false
+        type: "array"
+        items: 
+          type: "string"
+        collectionFormat: "multi"        
+      - name: "tag"
+        in: "query"
+        description: "Filter the results to only return these types of tag"
+        required: false
+        type: "array"
+        items: 
+          type: "string"
+        collectionFormat: "multi"
+        
+      - name: "has_narratives"
+        in: "query"
+        description: "Filter the results to only return the specified state of whether it has narrative in the complaint or not, i.e. yes, no"
         required: false
         type: "array"
         items: 
@@ -270,4 +310,3 @@ definitions:
       complaint_id:
         type: "integer"
         format: "int32"
-```
