@@ -44,7 +44,7 @@ paths:
       - "application/vnd.ms-excel"
       - "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
       parameters:
-      - name: "fmt"
+      - name: "format"
         in: "query"
         description: "Format to be returned"
         required: false
