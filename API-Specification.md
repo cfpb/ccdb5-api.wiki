@@ -201,7 +201,7 @@ paths:
         collectionFormat: "multi"
       - name: "no_aggs"
         in: "query"
-        description: "Include aggregations in result or not"
+        description: "Include aggregations in result or not, True means no aggregations will be included, False means aggregations will be included."
         type: "boolean"
         default: False
       responses:
