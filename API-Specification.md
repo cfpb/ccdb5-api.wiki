@@ -59,7 +59,6 @@ paths:
       - name: "field"
         in: "query"
         description: "Search by particular field"
-        required: false
         type: "array"
         items:
           type: "string"
@@ -67,28 +66,27 @@ paths:
           - "complaint_what_happened"
           - "company_public_response"
           - "all"
-          default: "all"
+          default: "complaint_what_happened"
         collectionFormat: "multi"
       - name: "size"
         in: "query"
         description: "Limit the size of the search result"
-        required: false
         type: "integer"
         maximum: 100000
         minimum: 1
         format: "int64"
+        default: 10
       - name: "frm"
         in: "query"
         description: "Return results starting from a specific index"
-        required: false
         type: "integer"
         maximum: 100000
         minimum: 1
         format: "int64"
+        default: 0
       - name: "sort"
         in: "query"
         description: "Return results sort in a particular order"
-        required: false
         type: "string"
         enum:
         - "relevance_desc"
@@ -193,7 +191,6 @@ paths:
         items: 
           type: "string"
         collectionFormat: "multi"
-        
       - name: "has_narratives"
         in: "query"
         description: "Filter the results to only return the specified state of whether it has narrative in the complaint or not, i.e. yes, no"
@@ -202,6 +199,11 @@ paths:
         items: 
           type: "string"
         collectionFormat: "multi"
+      - name: "no_aggs"
+        in: "query"
+        description: "Include aggregations in result or not"
+        type: "boolean"
+        default: False
       responses:
         200:
           description: "successful operation"
