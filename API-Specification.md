@@ -99,15 +99,27 @@ paths:
         description: "Return results containing specific term"
         required: false
         type: "string"
-      - name: "min_date"
+      - name: "date_received_min"
         in: "query"
-        description: "Return results with date >= min_date (i.e. 2017-03-04)"
+        description: "Return results with date >= date_received_min (i.e. 2017-03-04)"
         required: false
         type: "string"
         format: "date"
-      - name: "max_date"
+      - name: "date_received_max"
         in: "query"
-        description: "Return results with date < max_date (i.e. 2017-03-04)"
+        description: "Return results with date < date_received_max (i.e. 2017-03-04)"
+        required: false
+        type: "string"
+        format: "date"
+      - name: "company_received_min"
+        in: "query"
+        description: "Return results with date >= company_received_min (i.e. 2017-03-04)"
+        required: false
+        type: "string"
+        format: "date"
+      - name: "company_received_max"
+        in: "query"
+        description: "Return results with date < company_received_max (i.e. 2017-03-04)"
         required: false
         type: "string"
         format: "date"
