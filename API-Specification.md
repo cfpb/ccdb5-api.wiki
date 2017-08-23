@@ -203,7 +203,7 @@ paths:
         items: 
           type: "string"
         collectionFormat: "multi"
-      - name: "has_narratives"
+      - name: "has_narrative"
         in: "query"
         description: "Filter the results to only return the specified state of whether it has narrative in the complaint or not, i.e. yes, no"
         required: false
