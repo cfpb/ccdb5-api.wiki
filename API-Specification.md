@@ -46,7 +46,7 @@ paths:
       parameters:
       - name: "format"
         in: "query"
-        description: "Format to be returned"
+        description: "Format to be returned, if this parameter is not specified, frm/size parameters can be used properly, but if a format is specified for exporting, frm/size will be ignored"
         required: false
         type: "string"
         enum:
@@ -70,7 +70,7 @@ paths:
         collectionFormat: "multi"
       - name: "size"
         in: "query"
-        description: "Limit the size of the search result"
+        description: "Limit the size of the search result, only if format parameter is not specified, ignore otherwise"
         type: "integer"
         maximum: 100000
         minimum: 1
@@ -78,7 +78,7 @@ paths:
         default: 10
       - name: "frm"
         in: "query"
-        description: "Return results starting from a specific index"
+        description: "Return results starting from a specific index, only if format parameter is not specified, ignore otherwise"
         type: "integer"
         maximum: 100000
         minimum: 1
