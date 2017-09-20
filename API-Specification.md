@@ -216,6 +216,11 @@ paths:
         description: "Include aggregations in result or not, True means no aggregations will be included, False means aggregations will be included."
         type: "boolean"
         default: False
+      - name: "no_highlight"
+        in: "query"
+        description: "Include highlight of search term in result or not, True means no highlighting will be included, False means highlighting will be included."
+        type: "boolean"
+        default: False
       responses:
         200:
           description: "successful operation"
