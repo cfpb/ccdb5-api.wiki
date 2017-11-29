@@ -10,8 +10,11 @@ info:
   license:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
-host: "localhost:8000"
-basePath: "/"
+host: "www.consumerfinance.gov"
+basePath: "/data-research/consumer-complaints/search/api/v1/"
+schemes:
+- http
+- https
 tags:
 - name: "search"
   description: "Search through everything in consumer complaints"
@@ -28,8 +31,6 @@ tags:
   externalDocs:
     description: "Find out more information about the consumer complaints"
     url: "https://www.consumerfinance.gov/data-research/consumer-complaint/"
-schemes:
-- "http"
 paths:
   /:
     get:
@@ -44,183 +45,29 @@ paths:
       - "application/vnd.ms-excel"
       - "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
       parameters:
-      - name: "format"
-        in: "query"
-        description: "Format to be returned, if this parameter is not specified, frm/size parameters can be used properly, but if a format is specified for exporting, frm/size will be ignored"
-        required: false
-        type: "string"
-        enum:
-        - "json"
-        - "csv"
-        - "xls"
-        - "xlsx"
-        default: "json"
-        collectionFormat: "multi"
-      - name: "field"
-        in: "query"
-        description: "Search by particular field"
-        type: "array"
-        items:
-          type: "string"
-          enum:
-          - "complaint_what_happened"
-          - "company_public_response"
-          - "all"
-          default: "complaint_what_happened"
-        collectionFormat: "multi"
-      - name: "size"
-        in: "query"
-        description: "Limit the size of the search result, only if format parameter is not specified, ignore otherwise"
-        type: "integer"
-        maximum: 100000
-        minimum: 1
-        format: "int64"
-        default: 10
-      - name: "frm"
-        in: "query"
-        description: "Return results starting from a specific index, only if format parameter is not specified, ignore otherwise"
-        type: "integer"
-        maximum: 100000
-        minimum: 1
-        format: "int64"
-        default: 0
-      - name: "sort"
-        in: "query"
-        description: "Return results sort in a particular order"
-        type: "string"
-        enum:
-        - "relevance_desc"
-        - "relevance_asc"
-        - "created_date_desc"
-        - "created_date_asc"
-        default: "relevance_desc"
-      - name: "search_term"
-        in: "query"
-        description: "Return results containing specific term"
-        required: false
-        type: "string"
-      - name: "date_received_min"
-        in: "query"
-        description: "Return results with date >= date_received_min (i.e. 2017-03-04)"
-        required: false
-        type: "string"
-        format: "date"
-      - name: "date_received_max"
-        in: "query"
-        description: "Return results with date < date_received_max (i.e. 2017-03-04)"
-        required: false
-        type: "string"
-        format: "date"
-      - name: "company_received_min"
-        in: "query"
-        description: "Return results with date >= company_received_min (i.e. 2017-03-04)"
-        required: false
-        type: "string"
-        format: "date"
-      - name: "company_received_max"
-        in: "query"
-        description: "Return results with date < company_received_max (i.e. 2017-03-04)"
-        required: false
-        type: "string"
-        format: "date"
-      - name: "company"
-        in: "query"
-        description: "Filter the results to only return these companies"
-        required: false      
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"
-      - name: "product"
-        in: "query"
-        description: "Filter the results to only return these types of product and subproduct, i.e. product-only: Mortgage, subproduct needs to include product, separated by '•', U+2022: Mortgage•FHA mortgage"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"
-      - name: "issue"
-        in: "query"
-        description: "Filter the results to only return these types of issue and subissue, i.e. product-only: Getting a Loan, subproduct needs to include product, separated by '•', U+2022: Getting a Loan•Can't qualify for a loan"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"
-      - name: "state"
-        in: "query"
-        description: "Filter the results to only return these states (use abbreviation, i.e. CA, VA"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"
-      - name: "consumer_disputed"
-        in: "query"
-        description: "Filter the results to only return the specified state of consumer disputed, i.e. yes, no"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"
-      - name: "company_response"
-        in: "query"
-        description: "Filter the results to only return these types of response by the company"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"
-      - name: "company_public_response"
-        in: "query"
-        description: "Filter the results to only return these types of public response by the company"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"        
-      - name: "consumer_consent_provided"
-        in: "query"
-        description: "Filter the results to only return these types of consent consumer provided"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"        
-      - name: "submitted_via"
-        in: "query"
-        description: "Filter the results to only return these types of way consumers submitted their complaints"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"        
-      - name: "tag"
-        in: "query"
-        description: "Filter the results to only return these types of tag"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"
-      - name: "has_narrative"
-        in: "query"
-        description: "Filter the results to only return the specified state of whether it has narrative in the complaint or not, i.e. yes, no"
-        required: false
-        type: "array"
-        items: 
-          type: "string"
-        collectionFormat: "multi"
-      - name: "no_aggs"
-        in: "query"
-        description: "Include aggregations in result or not, True means no aggregations will be included, False means aggregations will be included."
-        type: "boolean"
-        default: False
-      - name: "no_highlight"
-        in: "query"
-        description: "Include highlight of search term in result or not, True means no highlighting will be included, False means highlighting will be included."
-        type: "boolean"
-        default: False
+      - $ref: "#/parameters/format"
+      - $ref: "#/parameters/field"
+      - $ref: "#/parameters/size"
+      - $ref: "#/parameters/from"
+      - $ref: "#/parameters/sort"
+      - $ref: "#/parameters/search_term"
+      - $ref: "#/parameters/date_received_min"
+      - $ref: "#/parameters/date_received_max"
+      - $ref: "#/parameters/company_received_min"
+      - $ref: "#/parameters/company_received_max"
+      - $ref: "#/parameters/company"
+      - $ref: "#/parameters/product"
+      - $ref: "#/parameters/issue"
+      - $ref: "#/parameters/state"
+      - $ref: "#/parameters/consumer_disputed"
+      - $ref: "#/parameters/company_response"
+      - $ref: "#/parameters/company_public_response"
+      - $ref: "#/parameters/consumer_consent_provided"
+      - $ref: "#/parameters/submitted_via"
+      - $ref: "#/parameters/tag"
+      - $ref: "#/parameters/has_narrative"
+      - $ref: "#/parameters/no_aggs"
+      - $ref: "#/parameters/no_highlight"
       responses:
         200:
           description: "successful operation"
@@ -500,4 +347,184 @@ definitions:
     type: array
     items:
       type: string
+parameters:
+  company:  
+    name: company
+    in: query
+    description: Filter the results to only return these companies      
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi
+  company_public_response:
+    name: company_public_response
+    in: query
+    description: Filter the results to only return these types of public response by the company
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi        
+  company_received_max:
+    name: company_received_max
+    in: query
+    description: Return results with date < company_received_max (i.e. 2017-03-04)
+    type: string
+    format: date
+  company_received_min:
+    name: company_received_min
+    in: query
+    description: Return results with date >= company_received_min (i.e. 2017-03-04)
+    type: string
+    format: date
+  company_response:
+    name: company_response
+    in: query
+    description: Filter the results to only return these types of response by the company
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi
+  consumer_consent_provided:
+    name: consumer_consent_provided
+    in: query
+    description: Filter the results to only return these types of consent consumer provided
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi        
+  consumer_disputed:
+    name: consumer_disputed
+    in: query
+    description: Filter the results to only return the specified state of consumer disputed, i.e. yes, no
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi
+  date_received_max:
+    name: date_received_max
+    in: query
+    description: Return results with date < date_received_max (i.e. 2017-03-04)
+    type: string
+    format: date
+  date_received_min:
+    name: date_received_min
+    in: query
+    description: Return results with date >= date_received_min (i.e. 2017-03-04)
+    type: string
+    format: date
+  field:
+    name: "field"
+    in: "query"
+    description: "Search by particular field"
+    type: string
+    enum:
+    - "complaint_what_happened"
+    - "company_public_response"
+    - "all"
+    default: "complaint_what_happened"
+  format:
+    name: "format"
+    in: "query"
+    description: "Format to be returned, if this parameter is not specified, frm/size parameters can be used properly, but if a format is specified for exporting, frm/size will be ignored"
+    type: "string"
+    enum:
+    - "json"
+    - "csv"
+    - "xls"
+    - "xlsx"
+    default: "json"
+  from:
+    name: frm
+    in: "query"
+    description: "Return results starting from a specific index, only if format parameter is not specified, ignore otherwise"
+    type: "integer"
+    maximum: 100000
+    minimum: 1
+    format: "int64"
+    default: 0
+  has_narrative:
+    name: has_narrative
+    in: query
+    description: Filter the results to only return the specified state of whether it has narrative in the complaint or not, i.e. yes, no
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi
+  issue:
+    name: issue
+    in: query
+    description: "Filter the results to only return these types of issue and subissue, i.e. product-only: Getting a Loan, subproduct needs to include product, separated by '•', U+2022: Getting a Loan•Can't qualify for a loan"
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi
+  no_aggs:
+    name: no_aggs
+    in: query
+    description: Include aggregations in result or not, True means no aggregations will be included, False means aggregations will be included.
+    type: boolean
+    default: False
+  no_highlight:
+    name: no_highlight
+    in: query
+    description: Include highlight of search term in result or not, True means no highlighting will be included, False means highlighting will be included.
+    type: boolean
+    default: False
+  product:
+    name: product
+    in: query
+    description: "Filter the results to only return these types of product and subproduct, i.e. product-only: Mortgage, subproduct needs to include product, separated by '•', U+2022: Mortgage•FHA mortgage"
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi
+  search_term:
+    name: "search_term"
+    in: "query"
+    description: "Return results containing specific term"
+    type: "string"
+  size:
+    name: "size"
+    in: "query"
+    description: "Limit the size of the search result, only if format parameter is not specified, ignore otherwise"
+    type: "integer"
+    maximum: 100000
+    minimum: 1
+    format: "int64"
+    default: 10
+  sort:
+    name: "sort"
+    in: "query"
+    description: "Return results sort in a particular order"
+    type: "string"
+    enum:
+    - "relevance_desc"
+    - "relevance_asc"
+    - "created_date_desc"
+    - "created_date_asc"
+    default: "relevance_desc"
+  state:
+    name: state
+    in: query
+    description: Filter the results to only return these states (use abbreviation, i.e. CA, VA)
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi
+  submitted_via:
+    name: submitted_via
+    in: query
+    description: Filter the results to only return these types of way consumers submitted their complaints
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi        
+  tag:
+    name: tag
+    in: query
+    description: Filter the results to only return these types of tag
+    type: array
+    items: 
+      type: string
+    collectionFormat: multi
 ```
