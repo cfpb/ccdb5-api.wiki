@@ -227,10 +227,10 @@ paths:
           schema:
             type: array
             items:
-              $ref: '#/definitions/Complaint'
+              $ref: '#/definitions/SearchResult'
         400:
           description: "Invalid status value"
-  /suggest:
+  /_suggest:
     get:
       tags:
       - "suggest"
@@ -254,9 +254,7 @@ paths:
         200:
           description: "successful operation"
           schema:
-            type: array
-            items:
-              type: "string"
+            $ref: "#/definitions/SuggestResult"
         400:
           description: "Invalid input"
   /{complaintId}:
@@ -289,45 +287,217 @@ paths:
         404:
           description: "Complaint not found"
 definitions:
-  Complaint:
-    type: "object"
+  Aggregation:
+    type: object
+    description: "An Elasticsearch aggregation"
     properties:
-      date_received:
-        type: "string"
-        format: "date"
-      product:
-        type: "string"
-      sub_product:
-        type: "string"
-      issue:
-        type: "string"
-      sub_issue:
-        type: "string"
-      consumer_what_happened:
-        type: "string"
+      doc_count:
+        type: integer
+        description: "The total number of complaints covered in this aggregation"
+      "<field>":
+        type: object
+        description: "The name of the field being aggregated"
+        properties:
+          buckets:
+            type: array
+            items:
+              $ref: "#/definitions/Bucket"
+          doc_count_error_upper_bound:
+            type: integer
+            description: "The number of possible errors that occurred when searching the shards"
+          sum_other_doc_count:
+            type: integer
+            description: "The number of complaints that were not included in this aggregation."
+  Bucket:
+    type: object
+    properties:
+      doc_count:
+        type: integer
+        description: "The number of complaints that match this key"
+      key:
+        type: string
+  Complaint:
+    type: object
+    externalDocs:
+      description: "Official documentation"
+      url: "https://cfpb.github.io/api/ccdb/fields.html"
+    properties:
+      company:
+        type: string
+        description: "The complaint is about this company"
       company_public_response:
-        type: "string"
-      state:
-        type: "string"
-      zip_code:
-        type: "integer"
-        format: "int32"
-      tags:
-        type: "string"
-      consumer_consent_provided:
-        type: "string"
-      submitted_via:
-        type: "string"
-      date_sent_to_company:
-        type: "string"
-        format: "date"
+        type: string
+        description: "The company's optional, public-facing response to a consumer's complaint"
       company_response:
-        type: "string"
-      timely:
-        type: "string"
-      consumer_disputed:
-        type: "string"
+        type: string
+        description: "The response from the company about this complaint"
       complaint_id:
-        type: "integer"
-        format: "int32"
+        type: integer
+        description: "The unique identification number for a complaint"
+      complaint_what_happened:
+        type: string
+        description: "A description of the complaint provided by the consumer"
+      consumer_consent_provided:
+        type: string
+        description: "dentifies whether the consumer opted in to publish their complaint narrative"
+      consumer_disputed:
+        type: string
+        description: "Whether the consumer disputed the company’s response"
+      date_received:
+        type: string
+        format: date
+        description: "The date the CFPB received the complaint"
+      date_sent_to_company:
+        type: string
+        description: "The date the CFPB sent the complaint to the company"
+      has_narrative:
+        type: boolean
+        description: "Indicates this complaint has a narrative"
+      issue:
+        type: string
+        description: "The issue the consumer identified in the complaint"
+      product:
+        type: string
+        description: "The type of product the consumer identified in the complaint"
+      state:
+        type: string
+        description: "The state of the mailing address provided by the consumer"
+      sub_issue:
+        type: string
+        description: "The sub-issue the consumer identified in the complaint"
+      sub_product:
+        type: string
+        description: "The type of sub-product the consumer identified in the complaint"
+      submitted_via:
+        type: string
+        description: "How the complaint was submitted to the CFPB"
+      tags:
+        type: string
+        description: "Data that supports easier searching and sorting of complaints"
+      timely:
+        type: string
+        description: "Indicates whether the company gave a timely response or not"
+      zip_code:
+        type: string
+        description: "The mailing ZIP code provided by the consumer"
+  Hit:
+    type: object
+    description: "A single Elasticsearch result"
+    properties:
+      _source:
+        $ref: "#/definitions/Complaint"
+  Hits:
+    type: object
+    description: "A set of complaints that matched the query"
+    properties:
+      hits:
+        type: array
+        items:
+          $ref: "#/definitions/Hit"
+      max_score:
+        type: number
+        description: "The highest score in the results"
+        format: float
+      total:
+        type: integer
+        description: "The totol number of complaints that matched the query"
+  Meta:
+    type: object
+    properties:
+      has_data_issue:
+        type: boolean
+        description: "Indicates there has been an issue with the most recent data load"
+      is_data_stale:
+        type: boolean
+        description: "Indicates the most recent data is over 5 business days old"
+      is_narrative_stale:
+        type: boolean
+        description: "Indicates the most recent narratives are over 5 busines days old"
+      last_indexed:
+        type: string
+        description: "The timestamp of the most recently indexed complaint"
+        format: dateTime
+      last_updated:
+        type: string
+        description: "The timestamp of the most recent complaint"
+        format: dateTime
+      license:
+        type: string
+        description: "The open source license under which the API operates"
+      total_record_count:
+        type: integer
+        description: "The total number of complaints currently indexed"
+  MultiLevelAggregation:
+    properties:
+      doc_count:
+        type: integer
+        description: "The total number of complaints covered in this aggregation"
+      "<field>":
+        type: object
+        description: "The name of the field being aggregated"
+        properties:
+          buckets:
+            type: array
+            items:
+              $ref: "#/definitions/MultiLevelBucket"
+          doc_count_error_upper_bound:
+            type: integer
+            description: "The number of possible errors that occurred when searching the shards"
+          sum_other_doc_count:
+            type: integer
+            description: "The number of complaints that were not included in this aggregation."
+  MultiLevelBucket:
+    type: object
+    properties:
+      doc_count:
+        type: integer
+        description: "The number of complaints that match this key"
+      "<field.raw>":
+        type: object
+        description: "The next level of aggregations"
+        properties:
+          buckets:
+            type: array
+            items:
+              $ref: "#/definitions/Aggregation"
+      key:
+        type: string
+  SearchResult:
+    type: object
+    properties:
+      _meta:
+        $ref: "#/definitions/Meta"
+      aggregations:
+        type: object
+        properties:
+          company_public_response:
+            $ref: "#/definitions/Aggregation"
+          company_response:
+            $ref: "#/definitions/Aggregation"
+          consumer_consent_provided:
+            $ref: "#/definitions/Aggregation"
+          consumer_disputed:
+            $ref: "#/definitions/Aggregation"
+          has_narrative:
+            $ref: "#/definitions/Aggregation"
+          issue:
+            $ref: "#/definitions/MultiLevelAggregation"
+          product:
+            $ref: "#/definitions/MultiLevelAggregation"
+          state:
+            $ref: "#/definitions/Aggregation"
+          submitted_via:
+            $ref: "#/definitions/Aggregation"
+          tags:
+            $ref: "#/definitions/Aggregation"
+          timely:
+            $ref: "#/definitions/Aggregation"
+          zip_code:
+            $ref: "#/definitions/Aggregation"
+      hits:
+        $ref: "#/definitions/Hits"
+  SuggestResult:
+    type: array
+    items:
+      type: string
 ```
