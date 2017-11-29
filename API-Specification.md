@@ -1,73 +1,58 @@
 ```
 swagger: "2.0"
 info:
-  description: "This is the initial API for looking at Complaint Search Data"
   version: "1.0.0"
-  title: "Complaint Search Public API"
-  termsOfService: "http://swagger.io/terms/"
+  title: "Consumer Complaint Database API"
+  description: "The API for searching the Consumer Complaint Database"
+  termsOfService: "https://cfpb.github.io/source-code-policy/"
   contact:
-    email: "apiteam@swagger.io"
+    email: "tech@consumerfinance.gov"
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+    name: "CC0"
+    url: "https://github.com/cfpb/ccdb5-api/blob/master/LICENSE"
 host: "www.consumerfinance.gov"
 basePath: "/data-research/consumer-complaints/search/api/v1/"
 schemes:
 - http
 - https
-tags:
-- name: "search"
-  description: "Search through everything in consumer complaints"
-  externalDocs:
-    description: "Find out more information about the consumer complaints"
-    url: "https://www.consumerfinance.gov/data-research/consumer-complaint/"
-- name: "suggest"
-  description: "Autocomplete"
-  externalDocs:
-    description: "Find out more information about the consumer complaints"
-    url: "https://www.consumerfinance.gov/data-research/consumer-complaint/"
-- name: "Complaint"
-  description: "Get complaint details by their complaint ID"
-  externalDocs:
-    description: "Find out more information about the consumer complaints"
-    url: "https://www.consumerfinance.gov/data-research/consumer-complaint/"
+produces:
+- "application/json"
 paths:
   /:
     get:
       tags:
-      - "search"
+        - Complaints
       summary: "Search consumer complaints"
-      description: ""
-      operationId: ""
+      description: "Search through everything in consumer complaints"
       produces:
       - "application/json"
       - "text/csv"
       - "application/vnd.ms-excel"
       - "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
       parameters:
-      - $ref: "#/parameters/format"
-      - $ref: "#/parameters/field"
-      - $ref: "#/parameters/size"
-      - $ref: "#/parameters/from"
-      - $ref: "#/parameters/sort"
       - $ref: "#/parameters/search_term"
-      - $ref: "#/parameters/date_received_min"
-      - $ref: "#/parameters/date_received_max"
-      - $ref: "#/parameters/company_received_min"
-      - $ref: "#/parameters/company_received_max"
-      - $ref: "#/parameters/company"
-      - $ref: "#/parameters/product"
-      - $ref: "#/parameters/issue"
-      - $ref: "#/parameters/state"
-      - $ref: "#/parameters/consumer_disputed"
-      - $ref: "#/parameters/company_response"
-      - $ref: "#/parameters/company_public_response"
-      - $ref: "#/parameters/consumer_consent_provided"
-      - $ref: "#/parameters/submitted_via"
-      - $ref: "#/parameters/tag"
-      - $ref: "#/parameters/has_narrative"
+      - $ref: "#/parameters/field"
+      - $ref: "#/parameters/from"
+      - $ref: "#/parameters/size"
+      - $ref: "#/parameters/sort"
+      - $ref: "#/parameters/format"
       - $ref: "#/parameters/no_aggs"
       - $ref: "#/parameters/no_highlight"
+      - $ref: "#/parameters/company"
+      - $ref: "#/parameters/company_public_response"
+      - $ref: "#/parameters/company_received_max"
+      - $ref: "#/parameters/company_received_min"
+      - $ref: "#/parameters/company_response"
+      - $ref: "#/parameters/consumer_consent_provided"
+      - $ref: "#/parameters/consumer_disputed"
+      - $ref: "#/parameters/date_received_max"
+      - $ref: "#/parameters/date_received_min"
+      - $ref: "#/parameters/has_narrative"
+      - $ref: "#/parameters/issue"
+      - $ref: "#/parameters/product"
+      - $ref: "#/parameters/state"
+      - $ref: "#/parameters/submitted_via"
+      - $ref: "#/parameters/tag"
       responses:
         200:
           description: "successful operation"
@@ -80,23 +65,72 @@ paths:
   /_suggest:
     get:
       tags:
-      - "suggest"
-      summary: "Automcomplete for the Search of consumer complaints"
-      description: ""
-      operationId: ""
-      produces:
-      - "application/json"
+        - Typeahead
+      summary: "Suggest possible searches"
+      description: "The endpoint for the main search box in the UI"
       parameters:
-      - name: "size"
-        in: "query"
-        description: "number of suggestions to return, default 6"
-        required: true
-        type: "integer"
-      - name: "text"
-        in: "query"
-        description: "text to find suggestions on"
-        required: true
-        type: "string"
+      - $ref: "#/parameters/size"
+      - $ref: "#/parameters/suggest_text"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: "#/definitions/SuggestResult"
+        400:
+          description: "Invalid input"
+  /_suggest_company:
+    get:
+      tags:
+        - Typeahead
+      summary: "Suggest possible companies"
+      description: "Provide a list of companies that match the input text"
+      parameters:
+      - $ref: "#/parameters/suggest_text"
+      - $ref: "#/parameters/size"
+      - $ref: "#/parameters/company_public_response"
+      - $ref: "#/parameters/company_received_max"
+      - $ref: "#/parameters/company_received_min"
+      - $ref: "#/parameters/company_response"
+      - $ref: "#/parameters/consumer_consent_provided"
+      - $ref: "#/parameters/consumer_disputed"
+      - $ref: "#/parameters/date_received_max"
+      - $ref: "#/parameters/date_received_min"
+      - $ref: "#/parameters/has_narrative"
+      - $ref: "#/parameters/issue"
+      - $ref: "#/parameters/product"
+      - $ref: "#/parameters/state"
+      - $ref: "#/parameters/submitted_via"
+      - $ref: "#/parameters/tag"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: "#/definitions/SuggestResult"
+        400:
+          description: "Invalid input"
+  /_suggest_zip:
+    get:
+      tags:
+        - Typeahead
+      summary: "Suggest possible zip codes"
+      description: "Provide a list of zip codes that match the input text"
+      parameters:
+      - $ref: "#/parameters/suggest_text"
+      - $ref: "#/parameters/size"
+      - $ref: "#/parameters/company_public_response"
+      - $ref: "#/parameters/company_received_max"
+      - $ref: "#/parameters/company_received_min"
+      - $ref: "#/parameters/company_response"
+      - $ref: "#/parameters/consumer_consent_provided"
+      - $ref: "#/parameters/consumer_disputed"
+      - $ref: "#/parameters/date_received_max"
+      - $ref: "#/parameters/date_received_min"
+      - $ref: "#/parameters/has_narrative"
+      - $ref: "#/parameters/issue"
+      - $ref: "#/parameters/product"
+      - $ref: "#/parameters/state"
+      - $ref: "#/parameters/submitted_via"
+      - $ref: "#/parameters/tag"
       responses:
         200:
           description: "successful operation"
@@ -107,23 +141,18 @@ paths:
   /{complaintId}:
     get:
       tags:
-      - "complaint"
+        - Complaints
       summary: "Find comsumer complaint by ID"
-      description: ""
-      operationId: "getComplaintById"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
+      description: "Get complaint details for a specific ID"
       parameters:
-      - name: "complaintId"
-        in: "path"
-        description: "ID of the complaint"
+      - name: complaintId
+        in: path
+        description: ID of the complaint
         required: true
-        type: "integer"
+        type: integer
         maximum: 9999999999
         minimum: 0
-        format: "int64"
+        format: int64
       responses:
         200:
           description: "successful operation"
@@ -486,7 +515,7 @@ parameters:
   size:
     name: "size"
     in: "query"
-    description: "Limit the size of the search result, only if format parameter is not specified, ignore otherwise"
+    description: "Limit the size of the results"
     type: "integer"
     maximum: 100000
     minimum: 1
@@ -519,6 +548,12 @@ parameters:
     items: 
       type: string
     collectionFormat: multi        
+  suggest_text:
+    name: text
+    in: query
+    description: "text to use for suggestions"
+    required: true
+    type: string
   tag:
     name: tag
     in: query
@@ -527,4 +562,12 @@ parameters:
     items: 
       type: string
     collectionFormat: multi
+tags:
+  - name: Complaints
+    description: These endpoints provide access to consumer complaints
+  - name: Typeahead
+    description: These endpoints support the typeahead boxes in the UI
+externalDocs:
+  description: "Full documentation for the API"
+  url: "https://cfpb.github.io/api/ccdb/"
 ```
